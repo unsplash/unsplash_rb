@@ -42,7 +42,8 @@ module Unsplash # :nodoc:
 
     # @private
     def add_utm_params(url)
-      uri = URI.parse(url)
+      parsed_url = URI.parse(URI::DEFAULT_PARSER.escape(url))
+      uri = URI.parse(parsed_url.to_s)
 
       qs = Rack::Utils.parse_nested_query(uri.query)
       qs.merge!(connection.utm_params)
